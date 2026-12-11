@@ -1,0 +1,1 @@
+ALTER TABLE `accounts` ADD `apy_bp` integer;

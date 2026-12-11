@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/*
+ * Design system (SPEC § 9). Les couleurs sont des variables CSS qui changent
+ * selon le thème ; Tailwind les expose sous forme de classes (bg-card, text-muted…).
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0f13;
+  --rail: #141519;
+  --card: #1a1b21;
+  --raised: #1e2027;
+  --hover: #25272f;
+  --border: #2a2c35;
+  --text: #ffffff;
+  --text-2: #8b8d98;
+  --accent: #4f7cff;
+  --accent-soft: #23304f;
+  --income: #3dd68c;
+  --warning: #f5a524;
+  --danger: #ff5a5f;
+  --bar: #2a2c35;
+
+  --tint-blue-bg: #23304f; --tint-blue-fg: #8fb0ff;
+  --tint-green-bg: #1f3a2e; --tint-green-fg: #7fe0b0;
+  --tint-orange-bg: #3a2a1f; --tint-orange-fg: #f3b37a;
+  --tint-pink-bg: #3a2030; --tint-pink-fg: #f59ac4;
+  --tint-violet-bg: #2e2547; --tint-violet-fg: #b9a2ff;
+  --tint-teal-bg: #193838; --tint-teal-fg: #6fd6d0;
+  --tint-yellow-bg: #3a331a; --tint-yellow-fg: #f0d06a;
+  --tint-red-bg: #3d1f22; --tint-red-fg: #ff8f94;
+  --tint-gray-bg: #26282f; --tint-gray-fg: #b5b7c0;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --rail: #eceef2;
+  --card: #ffffff;
+  --raised: #eceef2;
+  --hover: #e4e6eb;
+  --border: #e2e4e9;
+  --text: #0e0f13;
+  --text-2: #6b6e7a;
+  --accent: #3d6bf5;
+  --accent-soft: #e3ebff;
+  --income: #12a65c;
+  --warning: #c98100;
+  --danger: #e5383e;
+  --bar: #e2e4e9;
+
+  --tint-blue-bg: #e3ebff; --tint-blue-fg: #2f5bd8;
+  --tint-green-bg: #ddf5e8; --tint-green-fg: #12804a;
+  --tint-orange-bg: #fdebdd; --tint-orange-fg: #b4561b;
+  --tint-pink-bg: #fce4ef; --tint-pink-fg: #b8336f;
+  --tint-violet-bg: #ece6ff; --tint-violet-fg: #6a47d9;
+  --tint-teal-bg: #dbf3f2; --tint-teal-fg: #127a74;
+  --tint-yellow-bg: #fbf1d3; --tint-yellow-fg: #8a6a00;
+  --tint-red-bg: #fde3e4; --tint-red-fg: #c4262d;
+  --tint-gray-bg: #ecedf1; --tint-gray-fg: #5c5f6b;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-rail: var(--rail);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--text-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-income: var(--income);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: 'Inter Variable', -apple-system, system-ui, sans-serif;
+  --radius-card: 20px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Chiffres alignés en colonnes partout. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+input,
+textarea,
+select,
+.selectable {
+  user-select: text;
+}
+
+/* Zone de la fenêtre qui permet de la déplacer (barre de titre masquée). */
+.drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b8d98' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px !important;
+}
+
+@keyframes sheet-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-sheet { animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-fade { animation: fade-in 160ms ease-out; }
+.animate-toast { animation: toast-in 200ms ease-out; }

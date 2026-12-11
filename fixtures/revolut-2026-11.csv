@@ -1,0 +1,52 @@
+Type,Produit,Date de début,Date de fin,Description,Montant,Frais,Devise,État,Solde
+Paiement par carte,Valeur actuelle,2026-10-31 16:39:24,2026-11-01 10:41:35,o2switch,-16.50,0.00,EUR,TERMINÉ,335.26
+Virement,Valeur actuelle,2026-11-01 13:35:24,2026-11-01 13:35:24,À EUR Fonds monétaires flexibles,-1.00,0.00,EUR,TERMINÉ,334.26
+Paiement par carte,Valeur actuelle,2026-11-01 13:35:24,2026-11-02 12:21:20,SNCF,-12.00,0.00,EUR,TERMINÉ,322.26
+Virement,Valeur actuelle,2026-11-02 01:00:00,2026-11-02 13:32:43,Basic Fit France,-24.99,0.00,EUR,TERMINÉ,297.27
+Virement,Valeur actuelle,2026-11-03 05:46:39,2026-11-03 05:46:39,À partir de EUR Fonds monétaires flexibles,150.00,0.00,EUR,TERMINÉ,447.27
+Paiement par carte,Valeur actuelle,2026-11-03 05:46:11,2026-11-04 10:58:21,Station-service Intermarché,-13.80,0.00,EUR,TERMINÉ,433.47
+Paiement par carte,Valeur actuelle,2026-11-03 05:48:15,2026-11-04 11:00:10,Station-service Intermarché,-37.23,0.00,EUR,TERMINÉ,396.24
+Virement,Valeur actuelle,2026-11-05 08:35:59,2026-11-05 08:36:00,À partir de EUR Fonds monétaires flexibles,100.00,0.00,EUR,TERMINÉ,496.24
+Ajout de fonds,Valeur actuelle,2026-11-05 10:07:54,2026-11-05 10:07:54,Paiement envoyé par FRANCE TRAVAIL,882.30,0.00,EUR,TERMINÉ,1378.54
+Virement,Valeur actuelle,2026-11-05 01:00:00,2026-11-05 13:52:08,LOLIVIER ASSURANCE EUI (France) Limited-ADMIRAL INTERMEDIARY SERVICES,-58.01,0.00,EUR,TERMINÉ,1320.53
+Virement,Valeur actuelle,2026-11-06 01:00:00,2026-11-06 13:03:52,Sarl Agence Immobiliere Lepercq,-63.73,0.00,EUR,TERMINÉ,1256.80
+Virement,Valeur actuelle,2026-11-06 15:52:56,2026-11-06 15:52:56,À EUR Fonds monétaires flexibles,-1.00,0.00,EUR,TERMINÉ,1255.80
+Virement,Valeur actuelle,2026-11-06 16:39:43,2026-11-06 16:39:44,À EUR Fonds monétaires flexibles,-0.60,0.00,EUR,TERMINÉ,1255.20
+Paiement par carte,Valeur actuelle,2026-11-06 15:52:55,2026-11-07 11:29:33,Axel Hair,-20.00,0.00,EUR,TERMINÉ,1235.20
+Virement,Valeur actuelle,2026-11-07 11:56:15,2026-11-07 11:56:15,À EUR Fonds monétaires flexibles,-0.45,0.00,EUR,TERMINÉ,1234.75
+Virement,Valeur actuelle,2026-11-07 14:54:02,2026-11-07 14:54:02,À EUR Fonds monétaires flexibles,-1.00,0.00,EUR,TERMINÉ,1233.75
+Virement,Valeur actuelle,2026-11-07 16:27:22,2026-11-07 16:27:22,À EUR Fonds monétaires flexibles,-0.50,0.00,EUR,TERMINÉ,1233.25
+Virement,Valeur actuelle,2026-11-07 17:44:09,2026-11-07 17:44:10,À EUR Fonds monétaires flexibles,-0.50,0.00,EUR,TERMINÉ,1232.75
+Paiement par carte,Valeur actuelle,2026-11-07 16:27:22,2026-11-08 09:48:50,Danstakuisine,-2.50,0.00,EUR,TERMINÉ,1230.25
+Paiement par carte,Valeur actuelle,2026-11-07 14:54:02,2026-11-08 10:32:11,Sushi Zhang,-22.00,0.00,EUR,TERMINÉ,1208.25
+Paiement par carte,Valeur actuelle,2026-11-07 17:44:09,2026-11-08 10:35:07,SNCF,-16.50,0.00,EUR,TERMINÉ,1191.75
+Paiement par carte,Valeur actuelle,2026-11-06 16:39:43,2026-11-08 10:55:22,Photomaton,-14.40,0.00,EUR,TERMINÉ,1177.35
+Paiement par carte,Valeur actuelle,2026-11-07 11:56:15,2026-11-08 11:02:41,Île-de-France Mobilités,-2.55,0.00,EUR,TERMINÉ,1174.80
+Virement,Valeur actuelle,2026-11-08 12:55:33,2026-11-08 12:55:34,To Jean Dupont,-250.00,0.00,EUR,TERMINÉ,924.80
+Valider le paiement,Valeur actuelle,2026-11-09 02:37:32,2026-11-09 02:37:32,Frais d'abonnement Premium,0.00,10.99,EUR,TERMINÉ,913.81
+Virement,Valeur actuelle,2026-11-09 14:32:57,2026-11-09 14:32:57,À EUR Fonds monétaires flexibles,-1.00,0.00,EUR,TERMINÉ,912.81
+Virement,Valeur actuelle,2026-11-09 14:39:29,2026-11-09 14:39:30,Virement à : PAUL MARTIN,-69.60,0.00,EUR,TERMINÉ,843.21
+Virement,Valeur actuelle,2026-11-09 14:39:43,2026-11-09 14:39:45,Virement à : PAUL MARTIN,-108.68,0.00,EUR,TERMINÉ,734.53
+Ajout de fonds,Valeur actuelle,2026-11-10 03:38:06,2026-11-10 03:38:07,Paiement envoyé par STE   EURO SYNERGIE,136.44,0.00,EUR,TERMINÉ,870.97
+Paiement par carte,Valeur actuelle,2026-11-09 14:32:57,2026-11-10 11:03:50,TotalEnergies,-45.00,0.00,EUR,TERMINÉ,825.97
+Virement,Valeur actuelle,2026-11-11 17:40:42,2026-11-11 17:40:42,To EUR Pro,-12.00,0.00,EUR,TERMINÉ,813.97
+Virement,Valeur actuelle,2026-11-15 10:02:10,2026-11-15 10:02:10,To Robo portfolio,-100.00,0.00,EUR,TERMINÉ,713.97
+Virement,Valeur actuelle,2026-11-15 20:01:37,2026-11-15 20:01:38,À EUR Fonds monétaires flexibles,-0.10,0.00,EUR,TERMINÉ,713.87
+Paiement par carte,Valeur actuelle,2026-11-15 20:01:37,2026-11-16 12:48:18,Les Tontons Burg,-17.90,0.00,EUR,TERMINÉ,695.97
+Virement,Valeur actuelle,2026-11-16 19:49:15,2026-11-16 19:49:16,À EUR Fonds monétaires flexibles,-0.01,0.00,EUR,TERMINÉ,695.96
+Virement,Valeur actuelle,2026-11-18 13:42:22,2026-11-18 13:42:22,À EUR Fonds monétaires flexibles,-1.00,0.00,EUR,TERMINÉ,694.96
+Paiement par carte,Valeur actuelle,2026-11-16 19:49:15,2026-11-18 13:54:39,Steam,-5.99,0.00,EUR,TERMINÉ,688.97
+Ajout de fonds,Valeur actuelle,2026-11-20 02:57:18,2026-11-20 02:57:18,Paiement envoyé par MANGOPAY,253.56,0.00,EUR,TERMINÉ,942.53
+Paiement par carte,Valeur actuelle,2026-11-18 13:42:21,2026-11-20 11:33:31,Station-service Intermarché,-60.10,0.00,EUR,TERMINÉ,882.43
+Virement,Valeur actuelle,2026-11-22 13:04:46,2026-11-22 13:04:46,À EUR Fonds monétaires flexibles,-0.86,0.00,EUR,TERMINÉ,881.57
+Paiement par carte,Valeur actuelle,2026-11-22 13:04:45,2026-11-23 09:58:11,Spotify,-12.14,0.00,EUR,TERMINÉ,869.43
+Virement,Valeur actuelle,2026-11-25 11:45:58,2026-11-25 11:45:58,À EUR Fonds monétaires flexibles,-0.84,0.00,EUR,TERMINÉ,868.59
+Virement,Valeur actuelle,2026-11-25 14:18:01,2026-11-25 14:18:01,À EUR Fonds monétaires flexibles,-1.00,0.00,EUR,TERMINÉ,867.59
+Paiement par carte,Valeur actuelle,2026-11-25 14:18:00,2026-11-26 10:34:47,TotalEnergies,-50.27,0.00,EUR,TERMINÉ,817.32
+Paiement par carte,Valeur actuelle,2026-11-25 11:45:58,2026-11-26 10:51:19,Intermarché,-5.16,0.00,EUR,TERMINÉ,812.16
+Virement,Valeur actuelle,2026-11-28 09:20:38,2026-11-28 09:20:38,À EUR Fonds monétaires flexibles,-0.54,0.00,EUR,TERMINÉ,811.62
+Paiement par carte,Valeur actuelle,2026-11-28 09:20:38,2026-11-29 10:31:19,Claude,-19.46,0.00,EUR,TERMINÉ,792.16
+Virement,Valeur actuelle,2026-11-29 11:49:42,2026-11-29 11:49:43,À EUR Fonds monétaires flexibles,-0.01,0.00,EUR,TERMINÉ,792.15
+Paiement par carte,Valeur actuelle,2026-11-29 11:49:42,2026-11-30 10:06:51,Apple,-26.99,0.00,EUR,TERMINÉ,765.16
+Virement,Valeur actuelle,2026-11-30 01:00:00,2026-11-30 13:04:39,Orange SA,-9.99,0.00,EUR,TERMINÉ,755.17
+Virement,Valeur actuelle,2026-11-30 01:00:00,2026-11-30 13:20:34,Basic Fit France,-24.99,0.00,EUR,TERMINÉ,730.18

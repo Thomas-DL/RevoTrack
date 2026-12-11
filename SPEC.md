@@ -108,11 +108,12 @@ SQLite, un seul fichier. Montants en centimes (`INTEGER`). Dates en texte ISO 86
 ### accounts — comptes
 | Champ | Description |
 |---|---|
-| id, name | « Compte courant », « Fonds monétaire », « Robo portfolio », « Pro »… |
+| id, name | « Compte courant », « Fonds monétaire », « Robo portfolio », « Pro », « Pockets », « Crypto »… |
 | type | `courant` · `epargne` · `investissement` · `pro` |
 | institution | « Revolut » par défaut ; d'autres établissements sont possibles |
 | currency | `EUR` |
 | import_product | Valeur `Produit` du CSV associée (ex. `Valeur actuelle`), nullable |
+| apy_bp | Rendement annuel (APY) en points de base : 2,40 % = 240 ; null si aucun |
 | color, icon, archived | Affichage |
 
 ### transactions
@@ -135,14 +136,14 @@ SQLite, un seul fichier. Montants en centimes (`INTEGER`). Dates en texte ISO 86
 | locked_fields | Liste des champs modifiés à la main (protégés, contrainte C4) |
 | recurrence_id | Récurrence associée |
 | notes | Texte libre |
-| created_by | `import` · `user` · `claude` |
+| created_by | `import` · `user` · `claude` · `system` (ligne calculée par l'app : intérêts estimés) |
 | created_at, updated_at, deleted_at | `deleted_at` = corbeille |
 
 ### categories
-`id, name, parent_id, kind (depense | revenu | transfert), icon, color, sort_order`
+`id, name, parent_id, kind (depense | revenu | transfert), icon, color, sort_order` — l'ordre se change par glisser-déposer dans les Réglages (entre catégories de même niveau).
 
 ### rules — règles de catégorisation
-`id, field (merchant | description | type), match (contains | equals | starts_with | regex), pattern, amount_min, amount_max, category_id, kind_override, priority, source (default | user | learned), hits, created_at`
+`id, field (merchant | description | type), match (contains | equals | starts_with | regex), pattern, amount_min, amount_max, category_id, kind_override, transfer_account_id (compte lié d'une règle de transfert interne), priority, source (default | user | learned), hits, created_at`
 
 ### recurrences
 `id, merchant, kind, category_id, frequency (weekly | four_weekly | monthly | quarterly | yearly), expected_amount, amount_tolerance, next_expected_at, last_seen_at, status (suggested | active | paused | ended), created_at`
@@ -160,7 +161,12 @@ SQLite, un seul fichier. Montants en centimes (`INTEGER`). Dates en texte ISO 86
 `id, filename, file_hash, imported_at, period_start, period_end, rows_total, rows_added, rows_duplicate, rows_ignored, balance_errors, status (active | reverted)`
 
 ### audit_log — journal d'activité
-`id, at, actor (user | claude | import | system), action, entity, entity_id, before_json, after_json, reverted_at`
+`id, batch_id, at, actor (user | claude | import | system), action, entity, entity_id, before_json, after_json, reverted_at`
+
+Les lignes d'une même action partagent un `batch_id` : annuler (⌘Z ou depuis le Journal) restaure tout le lot.
+
+### settings — réglages
+`key, value` : objectif d'épargne (`savings_target_percent`), version des données par défaut (`defaults_version`)…
 
 ---
 
@@ -184,6 +190,7 @@ Navigation : barre d'icônes verticale à gauche (avec infobulles) + palette de 
 - Liste des transactions groupées par jour (« Aujourd'hui », « Hier », « 30 nov. »).
 
 ### 6.3 Épargne
+- **Fait en V1** : l'écran Comptes a un onglet par compte (accessible depuis la liste du tableau de bord). Pour l'épargne : valeur saisie à la main avec sa date, versements et retraits par mois, historique des valeurs saisies.
 - Total épargné et investi.
 - Un **coffre** par compte : valeur actuelle, total des apports, plus-value estimée (valeur − apports), objectif associé.
 - Évolution du patrimoine (aires empilées par compte).
@@ -244,14 +251,19 @@ Règles par défaut :
 | `À partir de EUR Fonds monétaires flexibles` | entrée | Fonds monétaire |
 | `To EUR Pro` | sortie | Pro |
 | `To Robo portfolio` | sortie | Robo portfolio |
+| `To Fonds monétaires flexibles`, `From Fonds monétaires flexibles` (ancien libellé) | sortie, entrée | Fonds monétaire |
+| `Sur la Pocket`, `Retrait depuis une Pocket`, `Savings Vault`, `Petite monnaie de RevPoints` | sortie, entrée | Pockets |
+| contient `Revolut Digital Assets` | sortie, entrée | Crypto |
+| `Balance migration`, `To EUR Personal` | entrée et sortie | aucun (mouvement technique Revolut, sans miroir) |
 
 - `kind = transfert_interne`, exclu des dépenses, des revenus et du budget.
 - Une **écriture miroir** de sens inverse est créée sur le compte lié (`mirror_of_id`), ce qui permet de suivre les apports dans l'onglet Épargne.
+- Réappliquer les règles (Réglages) transforme aussi l'historique déjà importé en transferts internes, avec leurs miroirs ; l'opération s'annule d'un bloc.
 - Les virements vers des personnes **ne sont pas** des transferts internes : ce sont des dépenses à catégoriser (famille, remboursement, voyage…).
 
 ### 7.3 Normalisation du marchand
 
-Minuscules, sans accents ; suppression des préfixes (`Virement à :`, `Paiement envoyé par`, `To `) et des numéros de magasin ; puis table d'alias modifiable (ex. `station-service intermarche` et `intermarche` → « Intermarché »).
+Minuscules, sans accents ; suppression des préfixes (`Virement à :`, `Virement de :`, `Paiement envoyé par`, `To `). La suppression des numéros de magasin et la table d'alias modifiable (ex. `station-service intermarche` et `intermarche` → « Intermarché ») sont reportées en V2.
 
 ### 7.4 Catégorisation
 
@@ -288,10 +300,15 @@ Ordre de priorité (le premier qui s'applique gagne) :
 | Spotify, Apple | Streaming / Abonnements |
 | Orange SA | Téléphone et Internet |
 | Steam | Loisirs et jeux |
+| Photomaton | Divers |
 | Frais d'abonnement Premium | Frais bancaires |
 | FRANCE TRAVAIL | Allocations |
 | EURO SYNERGIE | Salaire |
 | MANGOPAY | Ventes |
+
+**Grandes enseignes** : environ 140 règles couvrent les enseignes courantes (supermarchés, fast-food, streaming, logiciels, opérateurs, voyages, agences d'intérim…). Les motifs courts ou ambigus sont en « est » ou « commence par » pour éviter les faux positifs (« Esso » dans « espresso »). La liste est dans `packages/core/src/db/seed.ts`.
+
+**Mise à niveau** : les données par défaut portent un numéro de version (`DEFAULTS_VERSION`). Quand il augmente, les bases existantes reçoivent les comptes et règles manquants, sans toucher aux catégories ni aux règles de l'utilisateur.
 
 ### 7.5 Récurrences et budget
 
@@ -327,7 +344,7 @@ Ordre de priorité (le premier qui s'applique gagne) :
 
 - **Patrimoine net** = somme de la dernière valeur connue de chaque compte non archivé.
 - Compte courant : solde issu du dernier import (ou recalculé avec les saisies manuelles).
-- Épargne et investissement : dernier relevé de valeur ; à défaut, somme des apports (signalée comme « valeur estimée »).
+- Épargne et investissement : dernière valeur saisie (table `snapshots`), plus les virements postérieurs à sa date. Si le compte a un rendement (APY), l'app crée une ligne de revenu « Intérêts » (catégorie Intérêts, `created_by = system`) par jour (au plus), du lendemain de cette date jusqu'à la veille : solde de la veille × ((1 + APY)^(1/365) − 1), capitalisé ; les fractions de centime sont cumulées et une ligne est créée dès que le cumul atteint un centime (tous les quelques jours pour un petit solde, comme Revolut). Ces lignes sont recalculées au démarrage, après chaque modification de la base et à chaque changement de jour ; elles ne se modifient pas à la main, ne passent pas par le journal d'annulation, n'apparaissent que sur leur compte (pas dans la liste globale ni les opérations récentes) et comptent dans les revenus du mois. Les comptes suivis par relevé bancaire n'en ont pas (leurs vrais intérêts sont dans le relevé). La courbe avant cette date est reconstituée à partir des virements (intérêts non connus). Sans valeur saisie, le compte n'entre pas dans le patrimoine (« épargne à renseigner »).
 - Plus-value estimée = valeur − apports nets.
 
 ### 7.7 Repères de vérification (novembre 2026)
@@ -536,7 +553,7 @@ revotrack/
 **Terminé quand :** les repères du § 7.7 passent en test, le réimport n'ajoute rien, et ≥ 90 % des transactions réelles de novembre sont catégorisées automatiquement.
 
 ### V2 — Épargne et budget
-- Comptes d'épargne, écritures miroirs, relevés de valeur, onglet Épargne, patrimoine net.
+- Onglet Épargne complet (total, plus-value, aires empilées) ; les écritures miroirs, la saisie de valeur et le patrimoine net sont déjà faits en V1.
 - Détection des récurrences, alertes.
 - Budget : proposition, enveloppes, reste à vivre.
 - Objectifs.

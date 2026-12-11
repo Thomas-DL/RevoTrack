@@ -1,0 +1,17 @@
+{
+  "name": "revotrack",
+  "private": true,
+  "description": "Application Mac locale de suivi des comptes et du patrimoine",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @revotrack/desktop",
+    "build": "npm run build -w @revotrack/desktop",
+    "test": "npm run test -w @revotrack/core",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:generate": "npm run db:generate -w @revotrack/core",
+    "postinstall": "install-electron"
+  }
+}

@@ -1,0 +1,20 @@
+# Dépendances et builds
+node_modules/
+out/
+dist/
+release/
+*.tsbuildinfo
+
+# Données bancaires et personnelles : jamais dans git (SPEC § 3, C2)
+*.csv
+!fixtures/*.csv
+*.pdf
+*.db
+*.db-*
+*.sqlite
+data/
+
+# Système
+.DS_Store
+.env
+.env.*
